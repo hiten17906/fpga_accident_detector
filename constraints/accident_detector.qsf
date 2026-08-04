@@ -1,0 +1,73 @@
+#=====================================================================
+# accident_detector.qsf -- Quartus Prime settings
+# Target: Terasic DE10-Standard, Cyclone V SoC 5CSXFC6D6F31C6
+#=====================================================================
+
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name DEVICE 5CSXFC6D6F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY accident_detector_top
+
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 20.1
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+
+# ---------------------------------------------------------------------
+# RTL source files
+# ---------------------------------------------------------------------
+set_global_assignment -name VERILOG_FILE ../src/accident_detector_top.v
+set_global_assignment -name VERILOG_FILE ../src/adxl345_spi_master.v
+set_global_assignment -name VERILOG_FILE ../src/gforce_calc.v
+set_global_assignment -name VERILOG_FILE ../src/crash_fsm.v
+set_global_assignment -name VERILOG_FILE ../src/uart_accel_sender.v
+set_global_assignment -name VERILOG_FILE ../src/uart_tx.v
+set_global_assignment -name VERILOG_FILE ../src/ascii_convertor.v
+
+# ---------------------------------------------------------------------
+# Timing constraints
+# ---------------------------------------------------------------------
+set_global_assignment -name SDC_FILE accident_detector.sdc
+
+# ---------------------------------------------------------------------
+# Device-wide settings
+# ---------------------------------------------------------------------
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_DATA0_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_DATA1_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_FLASH_NCE_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name RESERVE_OTHER_AGX_PINS_AFTER_CONFIGURATION "USE AS REGULAR IO"
+
+#=====================================================================
+# TODO -- PIN ASSIGNMENTS ARE NOT FILLED IN
+#
+# These were deliberately left blank rather than guessed. Copy the
+# exact PIN_ values out of the DE10-Standard User Manual (the pin
+# tables in the "GPIO / LED / Button" chapter) or the DE10_Standard
+# golden top-level .qsf that ships on the Terasic system CD.
+#
+# Assigning a wrong pin can drive a bank at the wrong voltage. Verify
+# every one against the manual before you program the board.
+#
+# Signals that need a location and an I/O standard:
+#
+#   clk            <- CLOCK_50
+#   rst_n          <- KEY[0]              (active low on Terasic boards)
+#   crash_led      -> LEDR[0]
+#   ready_led      -> LEDR[1]
+#   fsm_state[0]   -> LEDR[2]
+#   fsm_state[1]   -> LEDR[3]
+#   adxl_sclk      -> GPIO_0 pin of your choice
+#   adxl_mosi      -> GPIO_0 pin of your choice
+#   adxl_miso      <- GPIO_0 pin of your choice
+#   adxl_cs_n      -> GPIO_0 pin of your choice
+#   uart_tx_pin    -> GPIO_0 pin -> Raspberry Pi Pico W GP1 (UART0 RX)
+#
+# Template for each one:
+#
+#   set_location_assignment PIN_xxx -to clk
+#   set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+#
+# NOTE: the DE10-Standard also has an on-board ADXL345 wired to the HPS
+# I2C bus, not to FPGA GPIO. This design targets an external ADXL345
+# on the GPIO header over SPI. If you intend to use the on-board part
+# instead, the sensor interface has to be I2C through the HPS, which is
+# a different design.
+#=====================================================================

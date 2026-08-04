@@ -1,0 +1,3 @@
+QUARTUS_VERSION = "20.1"
+
+PROJECT_REVISION = "accident_detector"

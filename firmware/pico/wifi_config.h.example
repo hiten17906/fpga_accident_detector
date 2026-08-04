@@ -1,0 +1,27 @@
+//=====================================================================
+// wifi_config.h.example
+//
+// Copy this file to wifi_config.h and fill in your own values:
+//
+//     cp wifi_config.h.example wifi_config.h
+//
+// wifi_config.h is listed in .gitignore so real credentials never get
+// committed. Do not put your actual SSID or password in THIS file --
+// it is tracked.
+//=====================================================================
+#ifndef WIFI_CONFIG_H
+#define WIFI_CONFIG_H
+
+// ---- network the Pico W associates with at boot ----
+#define WIFI_SSID       "your-network-name"
+#define WIFI_PASSWORD   "your-network-password"
+
+// ---- where the alert datagram goes ----
+//
+// Use a broadcast address (e.g. "192.168.1.255") to reach every
+// listener on the LAN without knowing any single host's address, or a
+// specific unicast address if you have one machine receiving.
+#define ALERT_DEST_IP   "192.168.1.255"
+#define ALERT_UDP_PORT  9000
+
+#endif // WIFI_CONFIG_H
